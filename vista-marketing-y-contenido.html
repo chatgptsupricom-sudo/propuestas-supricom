@@ -363,6 +363,8 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .atabs button { border: 0; background: none; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--fg-2); white-space: nowrap; display: inline-flex; gap: 7px; align-items: center; }
 .atabs button svg { width: 15px; height: 15px; }
 .atabs button.on { background: var(--navy); color: #fff; }
+.atabs button .cnt { font-size: 10.5px; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--amber-tint); color: var(--amber); }
+.atabs button.on .cnt { background: rgba(255,255,255,.18); color: #fff; }
 .abar { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .quick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px; box-shadow: var(--sh); }
 .quick input { border: 0; outline: 0; flex: 1 1 260px; min-width: 0; height: 34px; font-size: 13.5px; background: transparent; }
@@ -453,34 +455,212 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .rec { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--blue); font-weight: 600; }
 .rec svg { width: 12px; height: 12px; }
 
+
+.fhero { border-radius: 22px; padding: 20px 22px; color: #fff; background: radial-gradient(120% 160% at 100% 0%, #0ea5e9 0%, #1d4ed8 40%, #0f172a 100%); display: grid; gap: 14px; box-shadow: 0 18px 40px rgba(15,23,42,.25); min-width: 0; }
+.fhero-top { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+.fhero h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.fhero p { margin: 2px 0 0; color: #dbeafe; font-size: 13px; max-width: 60ch; }
+.seg { display: inline-flex; gap: 3px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); flex-wrap: wrap; }
+.seg button { border: 0; background: none; color: #e0f2fe; padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.seg button.on { background: #fff; color: var(--navy); }
+.seg .flag { width: 16px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.flag.ve { background: linear-gradient(#facc15 0 33%, #1d4ed8 33% 66%, #dc2626 66%); }
+.flag.pa { background: conic-gradient(#fff 0 25%, #dc2626 0 50%, #fff 0 75%, #1d4ed8 0); }
+.seglbl { font-size: 11px; color: #bfdbfe; font-weight: 600; margin-bottom: 4px; }
+.fstats { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .fstats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fstat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 10px 14px; }
+.fstat span { display: block; font-size: 11.5px; color: #cbd5e1; }
+.fstat b { font-size: 22px; font-weight: 800; }
+.rolebar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--card); border: 1px dashed #93c5fd; border-radius: 14px; padding: 8px 12px; font-size: 12.5px; color: var(--fg-2); }
+.rolebar .seg { background: var(--soft); border-color: var(--line); }
+.rolebar .seg button { color: var(--fg-2); }
+.rolebar .seg button.on { background: var(--navy); color: #fff; }
+.fgrid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1250px) { .fgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fly { border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sh); display: grid; min-width: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.fly:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15,23,42,.12); }
+.fly .art { aspect-ratio: 4 / 5; max-width: 100%; position: relative; color: #fff; padding: 12px; display: grid; align-content: space-between; }
+.fly .art .tp { justify-self: start; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.92); color: var(--navy); }
+.fly .art .pr { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.fly .art .pr s { font-size: 13px; font-weight: 600; opacity: .75; margin-left: 4px; }
+.fly .art .nm { font-weight: 700; font-size: 14px; line-height: 1.2; }
+.fly .art .vs { position: absolute; top: 12px; right: 12px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(15,23,42,.45); }
+.fly .art .ic3 { position: absolute; right: 12px; bottom: 54px; display: flex; gap: 4px; }
+.fly .art .ic3 i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); }
+.fly .inf { padding: 10px 12px; display: grid; gap: 4px; }
+.fly .inf b { font-size: 12.5px; line-height: 1.3; }
+.fly .inf small { color: var(--fg-3); font-size: 11.5px; }
+.a-gen { background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 60%, #38bdf8 100%); }
+.a-promo { background: linear-gradient(160deg, #7c2d12 0%, #c2410c 45%, #f59e0b 100%); }
+.a-marca { background: linear-gradient(160deg, #0f172a 0%, #0f766e 60%, #2dd4bf 100%); }
+.a-nuevo { background: linear-gradient(160deg, #334155 0%, #64748b 100%); }
+.tline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tline li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; position: relative; padding-bottom: 14px; }
+.tline li::before { content: ""; position: absolute; left: 10px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+.tline li:last-child::before { display: none; }
+.tline li i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; color: #fff; font-weight: 800; }
+.tline li b { font-size: 13px; display: block; }
+.tline li small { color: var(--fg-2); font-size: 12px; }
+.qgrid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .qgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.qopt { border: 1.5px solid var(--line); background: var(--card); border-radius: 14px; padding: 12px; text-align: left; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.qopt svg { width: 22px; height: 22px; color: var(--blue); }
+.qopt b { font-size: 13px; }
+.qopt small { font-size: 11.5px; color: var(--fg-2); line-height: 1.35; }
+.qopt.on { border-color: var(--blue); background: var(--blue-tint); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+.tsel { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.fform { display: grid; gap: 14px; }
+.fform .row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.fform label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--fg-2); min-width: 0; }
+.fform input, .fform select, .fform textarea { height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font-size: 13px; background: var(--card); width: 100%; min-width: 0; }
+.fform textarea { height: 70px; padding: 8px 10px; resize: vertical; }
+.step { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; }
+.step i { width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-size: 11.5px; display: grid; place-items: center; }
+.pchips { display: flex; gap: 6px; flex-wrap: wrap; }
+.pchips span { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--blue-tint); color: var(--blue); font-weight: 600; }
+.drop { border: 2px dashed #bfdbfe; border-radius: 14px; padding: 18px; text-align: center; color: var(--fg-2); font-size: 13px; background: var(--blue-tint); }
+
+
+.gsel { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--fg-3); flex-wrap: wrap; }
+.gseg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--soft); border: 1px dashed #93c5fd; }
+.gseg button { border: 0; background: none; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--fg-2); white-space: nowrap; }
+.gseg button.on { background: var(--navy); color: #fff; }
+
+
+.chero { border-radius: 22px; padding: 20px 22px; color: #fff; background: radial-gradient(120% 160% at 0% 100%, #2563eb 0%, #1e3a8a 40%, #0f172a 100%); display: grid; gap: 14px; box-shadow: 0 18px 40px rgba(15,23,42,.25); min-width: 0; }
+.chero h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.chero p { margin: 2px 0 0; color: #dbeafe; font-size: 13px; max-width: 64ch; }
+.cstats { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .cstats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.segchip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.s-crece { background: var(--green-tint); color: var(--green); }
+.s-estable { background: var(--blue-tint); color: var(--blue); }
+.s-impulso { background: var(--amber-tint); color: var(--amber); }
+.s-riesgo { background: var(--red-tint); color: var(--red); }
+.s-nuevo { background: #f0fdfa; color: #0f766e; }
+.cname { display: flex; align-items: center; gap: 10px; min-width: 220px; }
+.cname .cav { width: 34px; height: 34px; border-radius: 10px; background: var(--blue-tint); color: var(--blue); font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: none; }
+.cname b { display: block; font-size: 13px; }
+.cname small { color: var(--fg-3); font-size: 11.5px; }
+.rds { display: inline-flex; gap: 4px; }
+.rds i { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 800; }
+.rds i.on { background: var(--navy); color: #fff; }
+.rds i.off { background: var(--soft); color: #cbd5e1; }
+tr.crow { cursor: pointer; }
+tr.crow:hover td { background: var(--soft); }
+.attack { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.atk { border-radius: 14px; padding: 12px 14px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--blue-tint), var(--card) 70%); display: grid; gap: 4px; cursor: pointer; }
+.atk b { font-size: 13px; }
+.atk small { color: var(--fg-2); font-size: 12px; }
+.fhead { border-radius: 22px; padding: 20px 22px; color: #fff; background: radial-gradient(120% 160% at 100% 0%, #1d4ed8 0%, #0f172a 65%); display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; align-items: center; min-width: 0; box-shadow: 0 18px 40px rgba(15,23,42,.25); }
+.fhead .who2 { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.fhead .big-av { width: 56px; height: 56px; border-radius: 16px; background: #fff; color: var(--navy); font-weight: 800; font-size: 18px; display: grid; place-items: center; flex: none; }
+.fhead h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.fhead p { margin: 2px 0 0; color: #cbd5e1; font-size: 12.5px; }
+.back { border: 0; background: none; color: var(--blue); font-weight: 600; font-size: 13px; padding: 0; justify-self: start; }
+.ckpis { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .ckpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.acts2 { display: grid; gap: 10px; }
+.act2 { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.act2 .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+.act2 .ic svg { width: 18px; height: 18px; }
+.act2 b { font-size: 13px; display: block; }
+.act2 p { margin: 2px 0 8px; font-size: 12.5px; color: var(--fg-2); }
+.redes { display: grid; gap: 10px; }
+.red { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; }
+.red .lg { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 11px; }
+.red input { height: 36px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font-size: 13px; width: 100%; min-width: 0; }
+.score { display: flex; gap: 14px; align-items: center; }
+.score .ring { width: 64px; height: 64px; }
+.score .ring b { font-size: 18px; }
+.notes { display: grid; gap: 8px; }
+.notes div { background: var(--soft); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+.notes b { font-size: 12px; }
+.mbars { display: grid; gap: 8px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .view:not([hidden]) > * { animation: in .3s ease-out both; }
   @keyframes in { from { transform: translateY(4px); } to { transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+@media (min-width: 980px) { .layout { grid-template-columns: 256px minmax(0, 1fr); } }
+.side { padding: 20px 14px 14px; gap: 4px; }
+.logo { gap: 12px; padding: 0 6px 22px; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.logo i { width: 44px; height: 44px; border-radius: 12px; }
+.logo i::before { width: 20px; height: 20px; border-width: 4px; }
+.logo .grip { width: 16px; height: 16px; margin-left: auto; color: #64748b; }
+.nav { gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; color: #cbd5e1; }
+.nav svg { width: 18px; height: 18px; color: #94a3b8; }
+.nav.on { background: rgba(255,255,255,.06); color: #60a5fa; }
+.nav.on svg { color: #60a5fa; }
+.nav.on::before { display: none; }
+.nav .new, .side .sep { display: none; }
+.nav[data-noop] { cursor: default; }
+.user { margin-top: auto; padding: 14px 8px 8px; gap: 12px; }
+.user .av { width: 36px; height: 36px; font-size: 12px; }
+.user b { font-size: 13.5px; }
+.user small { font-size: 10px; letter-spacing: .02em; }
+.nav.logout { color: #94a3b8; font-size: 13px; }
+@media (min-width: 980px) { .main.outer { padding: 0 32px 48px; } }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--card); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-right, 0px)); border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
+@media (min-width: 980px) { .top { margin: 0 -32px; padding: 10px 32px; } }
+.top-l, .top-r { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.hb { border: 0; background: none; padding: 4px; color: var(--fg-2); display: grid; place-items: center; }
+.hb svg { width: 20px; height: 20px; }
+.top .brand { font-weight: 800; font-size: 15px; letter-spacing: -.02em; color: var(--navy); }
+.top .brand b { color: var(--blue); font-weight: 800; }
+.lang { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--fg-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+.lang svg { width: 14px; height: 14px; }
+.top .role { font-size: 12.5px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .out { width: 18px; height: 18px; color: var(--red); flex: none; }
+@media (max-width: 600px) { .lang, .top .role { display: none; } }
+.mnav { display: none !important; }
+.gsel { position: fixed; z-index: 40; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--navy); color: #cbd5e1; border-radius: 14px; padding: 8px 10px; box-shadow: 0 12px 30px rgba(15,23,42,.3); flex-direction: column; align-items: stretch; gap: 6px; max-width: calc(100% - 28px); }
+.gsel > span { font-size: 10.5px; font-weight: 700; color: #93c5fd; padding-left: 2px; }
+.gseg { background: rgba(255,255,255,.08); border: 0; }
+.gseg button { color: #cbd5e1; }
+.gseg button.on { background: #fff; color: var(--navy); }
+
+@media (max-width: 979px) {
+  .side { display: flex; position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: min(280px, 86%); transform: translateX(-102%); transition: transform .2s ease; overflow-y: auto; padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: calc(14px + env(safe-area-inset-left, 0px)); }
+  body.nav-open .side { transform: none; }
+  .navscrim { position: fixed; inset: 0; background: rgba(15,23,42,.4); z-index: 49; display: none; }
+  body.nav-open .navscrim { display: block; }
+}
+@media (min-width: 980px) { .hb { display: none; } .navscrim { display: none; } }
 </style>
 
 <div class="layout">
   <aside class="side" aria-label="Menú">
-    <div class="logo"><i></i>SUPRICOM</div>
+    <div class="logo"><i></i>SUPRICOM<svg class="grip" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></div>
+    <nav id="nav-other" hidden></nav>
+    <div id="nav-mk">
     <a class="nav" data-v="actividades" href="#actividades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Actividades<span class="new">Mejorada</span></a>
-    <a class="nav" data-v="plan" href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Plan de Contenido</a>
-    <a class="nav" data-v="frecuencia" href="#frecuencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Frecuencia CPM</a>
+    <a class="nav" data-noop href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Plan de Contenido</a>
+    <a class="nav" data-noop href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Frecuencia CPM</a>
     <a class="nav" data-v="kpi" href="#kpi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>KPI de contenido<span class="new">Nuevo</span></a>
     <a class="nav" data-v="competencia" href="#competencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><circle cx="16" cy="15" r="5"/></svg>Competencia en redes<span class="new">Nuevo</span></a>
-    <a class="nav" data-v="flyers" href="#flyers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Banco de Flyers</a>
+    <a class="nav" data-v="clientes" href="#clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.7"/></svg>Clientes<span class="new">Nuevo</span></a>
+    <a class="nav" data-v="flyers" href="#flyers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Banco de Flyers<span class="new">Mejorado</span></a>
     <div class="sep"></div>
     <a class="nav" data-v="pop" href="#pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>Material POP</a>
     <a class="nav" data-v="rotacion" href="#rotacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Rotación de productos</a>
     <a class="nav" data-v="catalogo" href="#catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg>Catálogo</a>
     <a class="nav" data-v="packing" href="#packing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Packing List</a>
-    <div class="user"><div class="av">JP</div><div><b>Jose Poggioli</b><small>MARKETING Y CONTENIDO</small></div></div>
+    </div>
+    <div class="user"><div class="av" id="u-av">JO</div><div><b id="u-n">Jose Poggioli</b><small id="u-r">MARKETING Y CONTENIDO</small></div></div>
+    <a class="nav logout" href="#" data-noop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar Sesión</a>
   </aside>
+  <div class="navscrim" id="navscrim"></div>
 
   <main class="main outer">
     <div class="top">
-      <span class="brand">SUPRICOM</span>
-      <span class="role"><b>Marketing y Contenido</b><span class="chip-was">antes AdminLeads</span></span>
+      <div class="top-l"><button class="hb" id="hb" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class="brand">SUPRI<b>COM</b></span></div>
+      <div class="top-r"><span class="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span class="role" id="t-role">Marketing y Contenido</span><span id="t-was" hidden></span><svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
     </div>
     <nav class="mnav" aria-label="Secciones" id="mnav"></nav>
 
@@ -507,7 +687,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 
     <section class="view main" id="v-kpi" hidden>
       <div class="head">
-        <div><h1><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>KPI de contenido <span class="newtag">Nuevo</span></h1>
+        <div><h1><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>KPI de contenido</h1>
         <p>Cómo le va a lo que publicas en Instagram y a las campañas pagadas de Meta.</p></div>
         <div class="filters">
           <select class="sel" id="f-per" aria-label="Período"><option>Últimos 30 días</option><option>Este mes</option><option>Mes anterior</option><option>Últimos 90 días</option></select>
@@ -554,7 +734,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
         </table></div>
       </div>
       <div class="panel">
-        <div class="panel-h"><h2>Campañas pagadas</h2><small>antes en Dashboard Leads → Campañas</small></div>
+        <div class="panel-h"><h2>Campañas pagadas</h2></div>
         <div class="tbl-wrap"><table>
           <thead><tr><th>Campaña</th><th>Objetivo</th><th class="r">Inversión</th><th class="r">Alcance</th><th class="r">Frecuencia</th><th class="r">CTR</th><th class="r">CPM</th><th class="r">Leads</th><th class="r">Costo por lead</th><th class="r">Ventas cerradas</th></tr></thead>
           <tbody id="camps"></tbody>
@@ -565,7 +745,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 
     <section class="view main" id="v-competencia" hidden>
       <div class="head">
-        <div><h1><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><circle cx="16" cy="15" r="5"/></svg></span>Competencia en redes <span class="newtag">Nuevo</span></h1>
+        <div><h1><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><circle cx="16" cy="15" r="5"/></svg></span>Competencia en redes</h1>
         <p>Tu cuenta frente a la de tus competidores en Instagram, con sus datos públicos.</p></div>
         <div class="filters">
           <select class="sel" id="f-cper" aria-label="Período"><option>Últimos 30 días</option><option>Últimos 90 días</option></select>
@@ -593,10 +773,9 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 
     <section class="view main" id="v-rotacion" hidden>
       <div class="head">
-        <div><h1>Rotación de productos</h1><p>Qué se vende rápido, qué está estancado y qué conviene empujar con contenido. Antes se llamaba «Dashboard».</p></div>
+        <div><h1>Rotación de productos</h1><p>Qué se vende rápido, qué está estancado y qué conviene empujar con contenido.</p></div>
         <div class="filters"><button class="btn sm">Excel</button><button class="btn sm">CSV</button></div>
       </div>
-      <div class="chg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>Las gráficas de marcas y categorías más vendidas quedan igual. Lo nuevo está en la tabla: la columna <b>Dinero parado</b>, la columna <b>Flyer</b> y el filtro <b>Sin flyer</b>.</div></div>
       <div class="kpis">
         <div class="kpi"><span>SKUs con movimiento</span><b class="num">1.505</b></div>
         <div class="kpi c-green"><span>Alta rotación</span><b class="num">221</b></div>
@@ -623,7 +802,6 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
         <div><h1>Catálogo de Productos</h1><p><span id="cat-n">1.041</span> productos con stock · Valencia</p></div>
         <div class="filters"><button class="btn blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportar</button></div>
       </div>
-      <div class="chg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>«Productos» se unió aquí. De esa sección se traen el <b>filtro por marca</b>, <b>Sin imagen</b> y la opción de ver también los productos <b>sin stock</b>.</div></div>
       <div class="panel">
         <div class="filters">
           <select class="sel" id="c-sede" aria-label="Sede"><option>Valencia</option><option>Caracas</option><option>Todas las sedes</option></select>
@@ -639,7 +817,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
 
     <section class="view main" id="v-packing" hidden>
       <div class="head">
-        <div><h1>Packing List</h1><p>Mercancía que llegó y que va a llegar al almacén de Valencia. Ahora muestra si cada producto ya tiene flyer.</p></div>
+        <div><h1>Packing List</h1><p>Mercancía que llegó y que va a llegar al almacén de Valencia.</p></div>
         <input class="inp" style="flex:0 1 320px" placeholder="Buscar producto o código" aria-label="Buscar producto">
       </div>
       <div class="pk">
@@ -683,6 +861,29 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
     <div class="scrim" id="a-scrim" hidden></div>
     <aside class="drawer" id="a-drawer" hidden aria-label="Detalle de la tarea"></aside>
 
+    <section class="view main" id="v-clientes" hidden>
+      <div id="c-body"></div>
+    </section>
+
+    <section class="view main" id="v-flyers" hidden>
+      <div class="rolebar" hidden>
+        <span><b>Mockup:</b> ver como</span>
+        <div class="seg" id="f-role"></div>
+        <span id="f-role-note"></span>
+      </div>
+      <div class="fhero">
+        <div class="fhero-top">
+          <div><h1>Banco de Flyers</h1><p id="f-sub">Publica, aprueba y pide flyers de producto, promoción o marca.</p></div>
+          <div><div class="seglbl">País del banco</div><div class="seg" id="f-pais"></div></div>
+        </div>
+        <div class="fstats" id="f-stats"></div>
+      </div>
+      <div class="atabs" role="tablist" id="f-tabs"></div>
+      <div id="f-body"></div>
+    </section>
+    <div class="scrim" id="f-scrim" hidden></div>
+    <aside class="drawer" id="f-drawer" hidden aria-label="Detalle"></aside>
+
     <section class="view main" id="v-same" hidden>
       <div class="panel same">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -691,22 +892,21 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
       </div>
     </section>
 
-    <p class="note-sim">Mockup con datos de ejemplo: clientes, competidores y cifras de contenido son inventados.</p>
   </main>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="gsel" aria-label="Vista previa por rol"><span>Vista previa · ver como</span><div class="gseg" id="g-role"></div></div>
 
 <script>
 
 const SECCIONES = [
   { v: "actividades", n: "Actividades" }, { v: "plan", n: "Plan de Contenido" }, { v: "frecuencia", n: "Frecuencia CPM" },
-  { v: "kpi", n: "KPI de contenido" }, { v: "competencia", n: "Competencia" }, { v: "flyers", n: "Banco de Flyers" },
+  { v: "kpi", n: "KPI de contenido" }, { v: "competencia", n: "Competencia" }, { v: "clientes", n: "Clientes" }, { v: "flyers", n: "Banco de Flyers" },
   { v: "pop", n: "Material POP" }, { v: "rotacion", n: "Rotación" }, { v: "catalogo", n: "Catálogo" }, { v: "packing", n: "Packing List" },
 ];
 const SIN_CAMBIOS = {
   plan: ["Plan de Contenido", "Queda igual que hoy: es el HTML embebido del plan."],
   frecuencia: ["Frecuencia CPM", "Queda igual que hoy: es el HTML embebido de frecuencia."],
-  flyers: ["Banco de Flyers", "Queda igual que hoy."],
 };
 
 
@@ -866,7 +1066,7 @@ $("#need").innerHTML = NEED.map((x) => {
 let ptab = "sugeridos", motivo = "todos";
 const descartados = new Set();
 function renderPtabs() {
-  $("#ptabs").innerHTML = PTABS.map((t) => `<button role="tab" aria-selected="${t.k === ptab}" class="${t.k === ptab ? "on" : ""}" data-p="${t.k}">${t.n}${t.c ? ` <span class="cnt ${t.red ? "red" : ""}">${t.c}</span>` : ""}${t.nuevo ? ' <span class="newtag">Nuevo</span>' : ""}</button>`).join("");
+  $("#ptabs").innerHTML = PTABS.map((t) => `<button role="tab" aria-selected="${t.k === ptab}" class="${t.k === ptab ? "on" : ""}" data-p="${t.k}">${t.n}${t.c ? ` <span class="cnt ${t.red ? "red" : ""}">${t.c}</span>` : ""}</button>`).join("");
 }
 function ring(sc) {
   const r = 23, c = 2 * Math.PI * r;
@@ -922,7 +1122,7 @@ function bodyHistorial() {
       <div class="kpi"><span>Variación promedio</span><b class="num up">+22 %</b></div>
       <div class="kpi"><span>Mejor material</span><b style="font-size:15px">Exhibidor CANON</b><em>+47 % promedio</em></div>
     </div>
-    <div class="src">Es una señal, no una prueba: el cliente pudo comprar más por otras razones. El resto del historial (entradas, salidas y ajustes) queda igual.</div></div>`;
+    <div class="src">Es una señal, no una prueba: el cliente pudo comprar más por otras razones.</div></div>`;
 }
 function renderPbody() {
   let html;
@@ -932,7 +1132,7 @@ function renderPbody() {
   else html = `<div class="panel same"><b>${PTABS.find((t) => t.k === ptab).n}</b><p>Esta pestaña queda igual que hoy. Lo nuevo de Material POP está en <b>Sugeridos</b>, <b>Historial</b> y <b>Alertas</b>.</p></div>`;
   $("#ptab-body").innerHTML = html;
 }
-$("#ptabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-p]"); if (!b) return; ptab = b.dataset.p; renderPtabs(); renderPbody(); });
+$("#ptabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-p]"); if (!b || !["sugeridos", "alertas", "historial"].includes(b.dataset.p)) return; ptab = b.dataset.p; renderPtabs(); renderPbody(); });
 $("#ptab-body").addEventListener("click", (e) => {
   const k = e.target.closest("button[data-k]");
   if (k) { motivo = k.dataset.k; renderPbody(); return; }
@@ -1298,17 +1498,423 @@ $("#a-quick").addEventListener("keydown", (e) => {
 renderA();
 
 
-$("#mnav").innerHTML = SECCIONES.map((s) => `<a data-v="${s.v}" href="#${s.v}">${s.n}</a>`).join("");
+const FLY = [
+  { id: 1, t: "Mini PC Intel N100 16 GB", tipo: "gen", pais: "VE", m: "GENERAL", cat: "Mini PC", p: 289, vers: 2, by: "Gabriel S.", f: "18-nov" },
+  { id: 2, t: "Mini PC Intel N100 16 GB", tipo: "promo", pais: "VE", m: "GENERAL", cat: "Mini PC", p: 289, pp: 259, hasta: "30-nov", by: "Gabriel S.", f: "24-nov" },
+  { id: 3, t: "UPS Forza 1000 VA interactiva", tipo: "gen", pais: "VE", m: "FORZA", cat: "UPS y reguladores", p: 89.5, vers: 1, by: "Gabriel S.", f: "12-nov" },
+  { id: 4, t: "Black Friday Havit: audio y gaming", tipo: "marca", pais: "VE", m: "HAVIT", cat: "Varias", n: 8, pp: null, hasta: "30-nov", by: "Gabriel S.", f: "21-nov" },
+  { id: 5, t: "Tóner compatible ASTA 85A", tipo: "promo", pais: "VE", m: "ASTA", cat: "Consumibles", p: 9, pp: 7.5, hasta: "15-dic", by: "Ana R.", f: "25-nov" },
+  { id: 6, t: "Cámara IP Hikvision 4 MP exterior", tipo: "gen", pais: "VE", m: "HIKVISION", cat: "Cámaras", p: 62, vers: 3, by: "Ana R.", f: "10-nov" },
+  { id: 7, t: "Canon tinta continua: línea G", tipo: "marca", pais: "VE", m: "CANON", cat: "Impresora", n: 5, by: "Gabriel S.", f: "15-nov" },
+  { id: 8, t: "Monitor Acer 24\" IPS 100 Hz", tipo: "gen", pais: "VE", m: "ACER", cat: "Monitores", p: 119, vers: 1, by: "Ana R.", f: "08-nov" },
+  { id: 9, t: "Proyector Havit PJ223 Plus", tipo: "gen", pais: "PA", m: "HAVIT", cat: "Proyectores", p: 279, vers: 1, by: "Ana R.", f: "20-nov" },
+  { id: 10, t: "Navidad TP-Link: redes para el hogar", tipo: "marca", pais: "PA", m: "TP-LINK", cat: "Varias", n: 6, hasta: "31-dic", by: "Gabriel S.", f: "26-nov" },
+  { id: 11, t: "Laptop Acer Aspire 5 i5 16 GB", tipo: "promo", pais: "PA", m: "ACER", cat: "Laptop", p: 699, pp: 649, hasta: "07-dic", by: "Ana R.", f: "27-nov" },
+  { id: 12, t: "Audífonos Havit Freego Pro", tipo: "gen", pais: "PA", m: "HAVIT", cat: "Audífono", p: 16.9, vers: 2, by: "Gabriel S.", f: "14-nov" },
+];
+const QUE = {
+  productos: { n: "Productos", d: "Uno o varios productos de Odoo", i: '<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/>' },
+  categoria: { n: "Categoría", d: "Un flyer por cada producto con stock de la categoría", i: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>' },
+  marca: { n: "Marca", d: "Un flyer por cada producto con stock de la marca", i: '<path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>' },
+  flyermarca: { n: "Flyer de marca", d: "Una sola pieza con varios productos o la marca", i: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h4v4H7zM13 8h4M13 12h4M7 16h10"/>' },
+  nuevo: { n: "Producto nuevo", d: "Aún no está en inventario: escribe nombre y SKU", i: '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/>' },
+};
+const SOLS = [
+  { cod: "FLY-0148", ven: "María Pérez", sede: "Valencia", pais: "VE", que: "productos", tipo: "promo", det: "Mini PC N100, UPS Forza 1000 VA", n: 2, urg: "alta", est: "por_aprobar", f: "29-nov 4:10 p. m.", para: "02-dic", mot: "Promo de diciembre para clientes de oficina", pp: "$ 259 / $ 79", vig: "1 al 15 de diciembre" },
+  { cod: "FLY-0147", ven: "Carlos Rojas", sede: "Caracas", pais: "VE", que: "nuevo", tipo: "gen", det: "Impresora Canon G3170 · SKU 5806C004", n: 1, urg: "normal", est: "por_aprobar", f: "29-nov 11:02 a. m.", para: "05-dic", mot: "Llega la próxima semana y ya hay clientes preguntando" },
+  { cod: "FLY-0146", ven: "Luis Méndez", sede: "Valencia", pais: "VE", que: "flyermarca", tipo: "promo", det: "Hikvision: 6 cámaras y 2 DVR", n: 8, urg: "normal", est: "en_diseno", f: "28-nov 9:30 a. m.", para: "03-dic", apr: "José Poggioli", aprAt: "28-nov 10:05 a. m.", dis: "Gabriel S.", mot: "Para enviar a integradores de seguridad", vig: "Diciembre" },
+  { cod: "FLY-0145", ven: "Ana Torres", sede: "Panamá", pais: "PA", que: "categoria", tipo: "gen", det: "Categoría Audífono · 9 productos", n: 9, urg: "normal", est: "en_diseno", f: "27-nov 3:45 p. m.", para: "04-dic", apr: "José Poggioli", aprAt: "27-nov 5:00 p. m.", dis: "Ana R.", mot: "Catálogo de audio para WhatsApp", hechos: 4 },
+  { cod: "FLY-0144", ven: "María Pérez", sede: "Valencia", pais: "VE", que: "marca", tipo: "gen", det: "Marca ASTA · 12 productos", n: 12, urg: "normal", est: "lista", f: "24-nov 8:50 a. m.", para: "28-nov", apr: "José Poggioli", aprAt: "24-nov 9:30 a. m.", dis: "Gabriel S.", pub: "27-nov 4:20 p. m.", mot: "Clientes de consumibles" },
+  { cod: "FLY-0143", ven: "Pedro Silva", sede: "Caracas", pais: "VE", que: "productos", tipo: "promo", det: "Monitor Acer 24\"", n: 1, urg: "alta", est: "rechazada", f: "23-nov 2:15 p. m.", para: "24-nov", apr: "José Poggioli", aprAt: "23-nov 3:00 p. m.", mot: "Oferta para un cliente", rech: "El precio promocional está por debajo del costo. Pídelo de nuevo con el precio que aprobó Ventas." },
+];
+const SEST = { por_aprobar: ["amber", "Por aprobar"], en_diseno: ["blue", "En diseño"], lista: ["green", "Publicada"], rechazada: ["red", "Rechazada"] };
+const TIPOF = { gen: ["Genérico", "a-gen"], promo: ["Promocional", "a-promo"], marca: ["De marca", "a-marca"] };
+let fRole = "marketing", fPais = "VE", fTab = { marketing: "banco", diseno: "cola", vendedor: "banco" }, fTipo = "", fOpen = null;
+let fq = { que: "productos", tipo: "gen" };
+const ROLES_F = {
+  marketing: { n: "Marketing y Contenido", tabs: [["banco", "Banco"], ["solicitudes", "Solicitudes"], ["publicar", "Publicar flyer"], ["pedir", "Pedir a Diseño"]], note: "Publica, aprueba o rechaza solicitudes y puede pedirle flyers a Diseño. Cambia entre Venezuela y Panamá." },
+  diseno: { n: "Diseño", tabs: [["cola", "Por diseñar"], ["banco", "Banco"], ["publicar", "Publicar flyer"]], note: "Recibe solo lo aprobado, lo diseña y lo publica. También cambia entre Venezuela y Panamá." },
+  vendedor: { n: "Vendedor", tabs: [["banco", "Banco"], ["pedir", "Pedir flyer"], ["mis", "Mis solicitudes"]], note: "Ve el banco de su país (Panamá o Venezuela, según su sede), pide flyers y sigue quién aprobó y quién diseñó." },
+};
+const solsPais = () => SOLS.filter((s) => s.pais === fPais);
+function renderFHead() {
+  $("#f-role").innerHTML = Object.entries(ROLES_F).map(([k, r]) => `<button class="${k === fRole ? "on" : ""}" data-fr="${k}">${r.n}</button>`).join("");
+  $("#f-role-note").textContent = ROLES_F[fRole].note;
+  const puede = fRole !== "vendedor";
+  $("#f-pais").innerHTML = [["VE", "Venezuela", "ve"], ["PA", "Panamá", "pa"]].map(([k, n, c]) => `<button class="${k === fPais ? "on" : ""}" data-fp="${k}" ${!puede && k !== fPais ? "disabled" : ""}><i class="flag ${c}"></i>${n}</button>`).join("");
+  const fl = FLY.filter((f) => f.pais === fPais), ss = solsPais();
+  const st = fRole === "vendedor"
+    ? [["Flyers disponibles", fl.length], ["Promos vigentes", fl.filter((f) => f.tipo === "promo").length], ["Mis solicitudes abiertas", ss.filter((s) => s.ven === "María Pérez" && (s.est === "por_aprobar" || s.est === "en_diseno")).length], ["Publicadas para mí este mes", ss.filter((s) => s.ven === "María Pérez" && s.est === "lista").length]]
+    : [["Flyers en el banco", fl.length], ["Por aprobar", ss.filter((s) => s.est === "por_aprobar").length], ["En diseño", ss.filter((s) => s.est === "en_diseno").length], ["Promos vigentes", fl.filter((f) => f.tipo === "promo").length]];
+  $("#f-stats").innerHTML = st.map(([n, v]) => `<div class="fstat"><span>${n}</span><b class="num">${v}</b></div>`).join("");
+  $("#f-sub").textContent = fRole === "marketing" ? "Publica, aprueba y pide flyers de producto, promoción o marca." : fRole === "diseno" ? "Tu cola de trabajo: lo aprobado por Marketing, listo para diseñar." : "Busca un flyer para tu cliente o pide uno nuevo.";
+  const tabs = ROLES_F[fRole].tabs, cur = fTab[fRole];
+  $("#f-tabs").innerHTML = tabs.map(([k, n]) => {
+    let c = "";
+    if (k === "solicitudes") c = ` <span class="cnt">${solsPais().filter((s) => s.est === "por_aprobar").length}</span>`;
+    if (k === "cola") c = ` <span class="cnt">${solsPais().filter((s) => s.est === "en_diseno").length}</span>`;
+    return `<button role="tab" class="${k === cur ? "on" : ""}" data-ft="${k}">${n}${c}</button>`;
+  }).join("");
+}
+function flyCard(f) {
+  const [tn, cls] = TIPOF[f.tipo];
+  const precio = f.tipo === "marca" ? `<div class="nm" style="font-size:12px;opacity:.9">${f.n} productos</div>` : f.tipo === "promo" ? `<div class="pr">$ ${dec(f.pp, f.pp % 1 ? 2 : 0)}<s>$ ${dec(f.p, f.p % 1 ? 2 : 0)}</s></div>` : `<div class="pr">$ ${dec(f.p, f.p % 1 ? 2 : 0)}</div>`;
+  return `<article class="fly" data-fly="${f.id}"><div class="art ${cls}"><span class="tp">${tn.toUpperCase()}</span>${f.vers > 1 ? `<span class="vs">${f.vers} versiones</span>` : ""}${f.tipo === "marca" ? '<span class="ic3"><i></i><i></i><i></i></span>' : ""}
+    <div>${precio}<div class="nm">${f.t}</div></div></div>
+    <div class="inf"><b>${f.m} · ${f.cat}</b><small>${f.hasta ? `Vigente hasta el ${f.hasta}` : `Publicado el ${f.f}`} · ${f.by}</small></div></article>`;
+}
+function fBanco() {
+  const fl = FLY.filter((f) => f.pais === fPais && (!fTipo || f.tipo === fTipo));
+  const cnt = (t) => FLY.filter((f) => f.pais === fPais && (!t || f.tipo === t)).length;
+  return `<div class="panel"><div class="panel-h"><div class="chips">${[["", "Todos"], ["gen", "Genéricos"], ["promo", "Promocionales"], ["marca", "De marca"]].map(([k, n]) => `<button class="chip ${fTipo === k ? "on" : ""}" data-fk="${k}">${n} <i>${cnt(k)}</i></button>`).join("")}</div>
+    <div class="filters"><select class="sel" id="fb-marca" aria-label="Marca"><option>Todas las marcas</option><option>HAVIT</option><option>ACER</option><option>CANON</option><option>HIKVISION</option></select><input class="inp" id="fb-q" placeholder="Buscar producto, SKU o marca" aria-label="Buscar flyer"></div></div>
+    <div class="src">Cada producto puede tener varios flyers: genéricos (sin fecha) y promocionales (con vigencia, se ocultan solos al vencer). Los de marca reúnen varios productos y salen también en la ficha de cada uno.</div></div>
+    <div class="fgrid">${fl.map(flyCard).join("") || '<div class="panel" style="grid-column:1/-1"><b>No hay flyers de este tipo en este país.</b></div>'}</div>`;
+}
+function solRow(s) {
+  return `<tr data-sol="${s.cod}" style="cursor:pointer"><td><b>${s.cod}</b><br><small style="color:#94a3b8">${s.f}</small></td><td>${s.ven}<br><small style="color:#94a3b8">${s.sede}</small></td>
+    <td>${QUE[s.que].n}</td><td><span class="pill ${s.tipo === "promo" ? "amber" : "blue"}">${TIPOF[s.tipo][0]}</span></td><td>${s.det}</td>
+    <td>${s.urg === "alta" ? '<span class="pill red">Alta</span>' : "Normal"}</td><td><span class="pill ${SEST[s.est][0]}">${SEST[s.est][1]}</span></td>
+    <td>${s.apr ? `${s.apr}<br><small style="color:#94a3b8">${s.aprAt}</small>` : "—"}</td><td>${s.dis || "—"}</td></tr>`;
+}
+function fSolicitudes(lista, titulo) {
+  return `<div class="panel"><div class="panel-h"><h2>${titulo}</h2><div class="chips">${Object.entries(SEST).map(([k, v]) => `<span class="pill ${v[0]}">${v[1]} · ${lista.filter((s) => s.est === k).length}</span>`).join("")}</div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Solicitud</th><th>Vendedor</th><th>Qué pide</th><th>Flyer</th><th>Detalle</th><th>Urgencia</th><th>Estado</th><th>Aprobó</th><th>Diseña</th></tr></thead>
+    <tbody>${lista.map(solRow).join("") || '<tr><td colspan="9" style="text-align:center;color:#475569;padding:24px">No hay solicitudes en este país.</td></tr>'}</tbody></table></div>
+    <div class="src">Toca una solicitud para ver su historial: quién la pidió, quién la aprobó o rechazó, quién la diseñó y cuándo se publicó.</div></div>`;
+}
+function fCola() {
+  const q = solsPais().filter((s) => s.est === "en_diseno");
+  return `<div class="sug">${q.map((s) => `<article class="card" data-sol="${s.cod}" style="cursor:pointer"><div class="card-top"><div><h3>${s.det}</h3><small>${s.cod} · ${s.ven} (${s.sede}) · para el ${s.para}</small></div><span class="pill ${s.tipo === "promo" ? "amber" : "blue"}">${TIPOF[s.tipo][0]}</span></div>
+    <p class="why">${s.mot}${s.vig ? ` · Vigencia: <b>${s.vig}</b>` : ""}</p>
+    <div class="facts"><div><small>Qué pide</small><b>${QUE[s.que].n}</b></div><div><small>Aprobó</small><b>${s.apr}</b></div><div><small>Avance</small><b>${s.hechos || 0} de ${s.n}</b></div><div><small>Asignada a</small><b>${s.dis}</b></div></div>
+    <div class="prog"><i style="width:${((s.hechos || 0) / s.n) * 100}%"></i></div>
+    <div class="acts"><button class="btn sm primary" data-t="Abre Publicar flyer con esta solicitud y sus productos ya cargados">Subir flyer</button></div></article>`).join("") || '<div class="panel"><b>No tienes flyers por diseñar en este país.</b></div>'}</div>`;
+}
+function fPedir(paraDiseno) {
+  const QO = Object.entries(QUE).map(([k, v]) => `<button type="button" class="qopt ${fq.que === k ? "on" : ""}" data-q="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${v.i}</svg><b>${v.n}</b><small>${v.d}</small></button>`).join("");
+  const TO = [["gen", "Flyer genérico", "Sin fecha. Producto, precio y características."], ["promo", "Flyer promocional", "Precio de oferta y vigencia. Se oculta al vencer."]].map(([k, n, d]) => `<button type="button" class="qopt ${fq.tipo === k ? "on" : ""}" data-tq="${k}"><b>${n}</b><small>${d}</small></button>`).join("");
+  let det = "";
+  if (fq.que === "productos") det = `<label>Buscar en Odoo<input placeholder="Nombre, SKU o código de barras" id="fp-buscar"></label><div class="pchips"><span>Mini PC Intel N100 16 GB ✕</span><span>UPS Forza 1000 VA ✕</span></div><div class="src">Si un producto ya tiene flyer de este tipo, se avisa antes de pedirlo y te sumas a la solicitud existente.</div>`;
+  if (fq.que === "categoria") det = `<div class="row"><label>Categoría<select id="fp-cat"><option>Audífono</option><option>Consumibles</option><option>Impresora</option><option>UPS y reguladores</option></select></label><label>Solo con stock en<select id="fp-sede"><option>Mi sede</option><option>Todas las sedes</option></select></label></div><div class="src">Se crea un flyer por producto. Los que ya tienen flyer de este tipo se omiten: 9 productos, 4 ya tienen.</div>`;
+  if (fq.que === "marca") det = `<div class="row"><label>Marca<select id="fp-marca"><option>ASTA</option><option>HAVIT</option><option>CANON</option><option>HIKVISION</option><option>FORZA</option></select></label><label>Categoría (opcional)<select id="fp-mcat"><option>Todas</option><option>Consumibles</option><option>Audífono</option></select></label></div><div class="src">Un flyer por cada producto de la marca con stock: 12 productos, 3 ya tienen.</div>`;
+  if (fq.que === "flyermarca") det = `<div class="row"><label>Marca<select id="fp-fm"><option>HIKVISION</option><option>HAVIT</option><option>CANON</option><option>Varias marcas</option></select></label><label>Título o tema<input id="fp-tema" placeholder="Ej.: Seguridad para tu negocio"></label></div><label>Productos que deben salir (opcional)<input id="fp-fmp" placeholder="Agrega productos o déjalo a criterio de Diseño"></label><div class="pchips"><span>Cámara IP 4 MP ✕</span><span>DVR 8 canales ✕</span><span>Kit 4 cámaras ✕</span></div>`;
+  if (fq.que === "nuevo") det = `<div class="row"><label>Nombre del producto<input id="fp-nn" placeholder="Ej.: Impresora Canon G3170"></label><label>SKU o código del fabricante<input id="fp-sku" placeholder="Ej.: 5806C004"></label></div><div class="row"><label>Marca<input id="fp-nm" placeholder="Ej.: CANON"></label><label>Categoría<input id="fp-nc" placeholder="Ej.: Impresora"></label><label>Precio de venta<input id="fp-np" placeholder="$"></label><label>Llega aproximadamente<input id="fp-nl" type="date"></label></div><label>Foto o enlace de referencia<input id="fp-nref" placeholder="Enlace a la ficha del fabricante"></label><div class="src">Cuando el producto se cree en Odoo con ese SKU, el flyer se une solo a su ficha.</div>`;
+  const promo = fq.tipo === "promo" ? `<div class="row"><label>Precio promocional<input id="fp-pp" placeholder="$"></label><label>Vigente desde<input id="fp-pd" type="date"></label><label>Hasta<input id="fp-ph" type="date"></label></div><label>Condiciones de la promo<input id="fp-cond" placeholder="Ej.: hasta agotar existencia, mínimo 3 unidades"></label>` : "";
+  return `<form class="panel fform" id="f-form">
+    <div class="step"><i>1</i>¿Qué flyer necesitas?</div><div class="qgrid">${QO}</div>
+    <div class="step"><i>2</i>¿Genérico o promoción?</div><div class="tsel">${TO}</div>
+    <div class="step"><i>3</i>Detalles</div>${det}${promo}
+    <div class="row"><label>País del flyer<select id="fp-pais" ${fRole === "vendedor" ? "disabled" : ""}><option ${fPais === "VE" ? "selected" : ""}>Venezuela</option><option ${fPais === "PA" ? "selected" : ""}>Panamá</option></select></label><label>Para cuándo<input id="fp-para" type="date"></label><label>Urgencia<select id="fp-urg"><option>Normal</option><option>Alta</option></select></label></div>
+    <label>Para qué lo necesitas<textarea id="fp-mot" placeholder="Ej.: campaña de diciembre para clientes de oficina"></textarea></label>
+    <div class="filters" style="justify-content:flex-end"><button class="btn primary" type="submit">${paraDiseno ? "Enviar a Diseño" : "Enviar solicitud"}</button></div>
+    <div class="src">${paraDiseno ? "Lo que pide Marketing va directo a Diseño, sin aprobación." : "Tu solicitud la revisa Marketing. Verás quién la aprobó y quién la está diseñando."}</div></form>`;
+}
+function fPublicar() {
+  return `<form class="panel fform" id="f-pub">
+    <div class="step"><i>1</i>Tipo de flyer</div>
+    <div class="tsel">${[["gen", "Genérico", "De un producto, sin fecha"], ["promo", "Promocional", "Con precio de oferta y vigencia"], ["marca", "De marca", "Una pieza con varios productos"]].map(([k, n, d]) => `<button type="button" class="qopt ${fq.tipo === k ? "on" : ""}" data-tq="${k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>
+    <div class="step"><i>2</i>Archivo</div><div class="drop">Arrastra aquí la imagen del flyer (JPG o PNG, 1080 × 1350) o <b style="color:#2563eb">elige un archivo</b></div>
+    <div class="step"><i>3</i>A qué productos pertenece</div>
+    <label>Productos de Odoo${fq.tipo === "marca" ? " (uno o varios)" : ""}<input id="pb-prod" placeholder="Buscar por nombre o SKU"></label>
+    <div class="pchips"><span>Mini PC Intel N100 16 GB ✕</span>${fq.tipo === "marca" ? "<span>Teclado ASTA ✕</span><span>Mouse Havit ✕</span>" : ""}</div>
+    ${fq.tipo === "promo" ? `<div class="row"><label>Precio promocional<input id="pb-pp" placeholder="$"></label><label>Desde<input type="date" id="pb-d"></label><label>Hasta<input type="date" id="pb-h"></label></div>` : ""}
+    <div class="row"><label>País<select id="pb-pais"><option ${fPais === "VE" ? "selected" : ""}>Venezuela</option><option ${fPais === "PA" ? "selected" : ""}>Panamá</option><option>Ambos</option></select></label><label>Responde a la solicitud<select id="pb-sol"><option>Ninguna</option>${solsPais().filter((s) => s.est === "en_diseno").map((s) => `<option>${s.cod} · ${s.det}</option>`).join("")}</select></label></div>
+    <div class="filters" style="justify-content:flex-end"><button class="btn primary" type="submit">Publicar en el banco</button></div>
+    <div class="src">Si responde a una solicitud, al publicar se marca ese producto como hecho y se avisa al vendedor.</div></form>`;
+}
+function renderF() {
+  renderFHead();
+  const t = fTab[fRole];
+  let h = "";
+  if (t === "banco") h = fBanco();
+  else if (t === "solicitudes") h = fSolicitudes(solsPais(), "Solicitudes de los vendedores");
+  else if (t === "mis") h = fSolicitudes(solsPais().filter((s) => s.ven === "María Pérez"), "Mis solicitudes");
+  else if (t === "cola") h = fCola();
+  else if (t === "pedir") h = fPedir(fRole === "marketing");
+  else if (t === "publicar") h = fPublicar();
+  $("#f-body").innerHTML = h;
+}
+function closeF() { fOpen = null; $("#f-drawer").hidden = true; $("#f-scrim").hidden = true; }
+function openSol(cod) {
+  const s = SOLS.find((x) => x.cod === cod); if (!s) return; fOpen = cod;
+  const ev = [[s.ven, `Pidió el flyer (${s.sede})`, s.f, "#64748b"]];
+  if (s.est === "rechazada") ev.push([s.apr, "Rechazó la solicitud", s.aprAt, "#dc2626"]);
+  else if (s.apr) ev.push([s.apr, "Aprobó la solicitud", s.aprAt, "#047857"]);
+  if (s.dis) ev.push([s.dis, `Asignada para diseñar${s.hechos ? ` · ${s.hechos} de ${s.n} listos` : ""}`, s.aprAt, "#2563eb"]);
+  if (s.pub) ev.push([s.dis, "Publicó los flyers en el banco y se avisó al vendedor", s.pub, "#0f766e"]);
+  const acciones = fRole === "marketing" && s.est === "por_aprobar"
+    ? `<button class="btn sm" data-fa="rech">Rechazar</button><button class="btn sm primary" data-fa="apr">Aprobar y enviar a Diseño</button>`
+    : fRole === "vendedor" && s.est === "por_aprobar" ? `<button class="btn sm" data-fa="canc">Cancelar solicitud</button>` : "";
+  $("#f-drawer").innerHTML = `<div class="dh"><div class="row1"><span class="pill ${SEST[s.est][0]}">${SEST[s.est][1]}</span><button class="btn sm" data-fclose>Cerrar</button></div><h3>${s.det}</h3>
+      <div class="filters"><span class="pill gray">${s.cod}</span><span class="pill ${s.tipo === "promo" ? "amber" : "blue"}">${TIPOF[s.tipo][0]}</span><span class="pill gray">${QUE[s.que].n}</span></div></div>
+    <div class="db">
+      ${s.rech ? `<div class="chg warn"><b>Motivo del rechazo:</b> ${s.rech}</div>` : ""}
+      <dl><dt>Vendedor</dt><dd>${s.ven} · ${s.sede}</dd><dt>Para cuándo</dt><dd>${s.para}${s.urg === "alta" ? ' <span class="pill red">Alta</span>' : ""}</dd><dt>Para qué</dt><dd>${s.mot}</dd>
+        ${s.pp ? `<dt>Precio promo</dt><dd>${s.pp}</dd>` : ""}${s.vig ? `<dt>Vigencia</dt><dd>${s.vig}</dd>` : ""}<dt>Aprobó</dt><dd>${s.apr && s.est !== "rechazada" ? s.apr : "—"}</dd><dt>Diseña</dt><dd>${s.dis || "—"}</dd></dl>
+      <div><b style="font-size:13px">Historial</b><ol class="tline" style="margin-top:10px">${ev.map(([q, a, w, c]) => `<li><i style="background:${c}">✓</i><div><b>${q}</b><small>${a} · ${w}</small></div></li>`).join("")}</ol></div>
+    </div>${acciones ? `<div class="df">${acciones}</div>` : ""}`;
+  $("#f-drawer").hidden = false; $("#f-scrim").hidden = false;
+}
+function openFly(id) {
+  const f = FLY.find((x) => x.id === id); if (!f) return; fOpen = "fly";
+  const otros = FLY.filter((x) => x.t === f.t && x.id !== f.id);
+  $("#f-drawer").innerHTML = `<div class="dh"><div class="row1"><span class="pill ${f.tipo === "promo" ? "amber" : f.tipo === "marca" ? "green" : "blue"}">${TIPOF[f.tipo][0]}</span><button class="btn sm" data-fclose>Cerrar</button></div><h3>${f.t}</h3></div>
+    <div class="db"><div style="max-width:260px">${flyCard(f)}</div>
+      <dl><dt>País</dt><dd>${f.pais === "VE" ? "Venezuela" : "Panamá"}</dd><dt>Marca</dt><dd>${f.m}</dd><dt>Publicó</dt><dd>${f.by} · ${f.f}</dd>${f.hasta ? `<dt>Vigente hasta</dt><dd>${f.hasta}</dd>` : ""}${f.n ? `<dt>Productos</dt><dd>${f.n}</dd>` : ""}</dl>
+      ${otros.length ? `<div><b style="font-size:13px">Otros flyers de este producto</b><div class="fgrid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px">${otros.map(flyCard).join("")}</div></div>` : ""}
+    </div><div class="df"><button class="btn sm" data-t="Copia el enlace para enviarlo por WhatsApp">Copiar enlace</button><button class="btn sm primary" data-t="Descarga la imagen del flyer">Descargar</button></div>`;
+  $("#f-drawer").hidden = false; $("#f-scrim").hidden = false;
+}
+$("#v-flyers").addEventListener("click", (e) => {
+  const r = e.target.closest("[data-fr]"); if (r) { fRole = r.dataset.fr; if (fRole === "vendedor") fPais = "VE"; renderF(); return; }
+  const p = e.target.closest("[data-fp]"); if (p && !p.disabled) { fPais = p.dataset.fp; renderF(); return; }
+  const t = e.target.closest("[data-ft]"); if (t) { fTab[fRole] = t.dataset.ft; renderF(); return; }
+  const k = e.target.closest("[data-fk]"); if (k) { fTipo = k.dataset.fk; renderF(); return; }
+  const q = e.target.closest("[data-q]"); if (q) { fq.que = q.dataset.q; renderF(); return; }
+  const tq = e.target.closest("[data-tq]"); if (tq) { fq.tipo = tq.dataset.tq; renderF(); return; }
+  const s = e.target.closest("[data-sol]"); if (s && !e.target.closest("button")) { openSol(s.dataset.sol); return; }
+  const fl = e.target.closest("[data-fly]"); if (fl) { openFly(+fl.dataset.fly); return; }
+});
+$("#v-flyers").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (e.target.id === "f-pub") { toast("Flyer publicado en el banco. Se avisó a los vendedores que lo pidieron."); return; }
+  const n = SOLS.length + 141;
+  SOLS.unshift({ cod: `FLY-0${n + 8}`, ven: fRole === "vendedor" ? "María Pérez" : "José Poggioli", sede: fPais === "VE" ? "Valencia" : "Panamá", pais: fPais, que: fq.que, tipo: fq.tipo, det: QUE[fq.que].n + (fq.tipo === "promo" ? " · promoción" : ""), n: 1, urg: "normal",
+    est: fRole === "marketing" ? "en_diseno" : "por_aprobar", f: "hoy", para: "por definir", mot: "Solicitud creada en el mockup", apr: fRole === "marketing" ? "José Poggioli (directo)" : undefined, aprAt: "hoy", dis: fRole === "marketing" ? "Gabriel S." : undefined });
+  fTab[fRole] = fRole === "vendedor" ? "mis" : "solicitudes"; renderF();
+  toast(fRole === "marketing" ? "Enviada a Diseño" : "Solicitud enviada: Marketing la revisará");
+});
+$("#f-drawer").addEventListener("click", (e) => {
+  if (e.target.closest("[data-fclose]")) return closeF();
+  const a = e.target.closest("[data-fa]"); if (!a) return;
+  const s = SOLS.find((x) => x.cod === fOpen); if (!s) return;
+  if (a.dataset.fa === "apr") { s.est = "en_diseno"; s.apr = "José Poggioli"; s.aprAt = "ahora"; s.dis = "Gabriel S."; toast(`${s.cod} aprobada y enviada a Diseño`); }
+  if (a.dataset.fa === "rech") { s.est = "rechazada"; s.apr = "José Poggioli"; s.aprAt = "ahora"; s.rech = "El panel pide el motivo antes de rechazar."; toast(`${s.cod} rechazada: se avisó al vendedor con el motivo`); }
+  if (a.dataset.fa === "canc") { SOLS.splice(SOLS.indexOf(s), 1); closeF(); renderF(); toast("Solicitud cancelada"); return; }
+  renderF(); openSol(s.cod);
+});
+$("#f-scrim").addEventListener("click", closeF);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fOpen) closeF(); });
+renderF();
+
+
+const MESES = ["dic", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov"];
+const SEG = { crece: ["s-crece", "Creciendo"], estable: ["s-estable", "Estable"], impulso: ["s-impulso", "Necesita impulso"], riesgo: ["s-riesgo", "En riesgo"], nuevo: ["s-nuevo", "Nuevo"] };
+const CLIS = [
+  { id: 1, n: "Distribuidora Tecno Centro, C.A.", rif: "J-40123456-7", pais: "VE", ciu: "Valencia", ven: "Vendedor 1", act: "Tienda de computación", desde: "2019", seg: "crece", tend: 34,
+    serie: [4.1, 3.2, 3.8, 4.4, 4.0, 4.9, 5.2, 5.0, 5.8, 6.1, 6.6, 7.3], ticket: 1180, freq: 9, ult: 3, pago: 14, plazo: 15, venc: 0, cupo: 8000, uso: 62, contado: 35,
+    marcas: [["CANON", 31], ["HAVIT", 22], ["ASTA", 18], ["ACER", 15], ["FORZA", 8]], cats: [["Impresora", 21400], ["Consumibles", 14100], ["Audífono", 9800], ["Laptop", 8200], ["UPS", 4300]],
+    prods: [["Tóner compatible ASTA 85A", 640, 4800], ["Impresora Canon G3170", 18, 3420], ["Audífonos Havit Freego Pro", 120, 1850], ["UPS Forza 1000 VA", 14, 1250]],
+    redes: { ig: "tecnocentro.vlc", fb: "TecnoCentroValencia", tt: "", web: "tecnocentro.com.ve" }, igv: { seg: 8400, pub: 4.5, int: 96, ult: "hace 2 días", si: ["CANON", "HAVIT"], no: ["ASTA"] },
+    pop: { ult: "Nunca", sug: "Exhibidor de mostrador CANON" },
+    acc: [["pop", "Armar pedido de material POP CANON", "Es el 3.er cliente de CANON en 90 días y nunca recibió POP."], ["red", "Pedirle que publique ASTA", "Compra ASTA todos los meses pero no lo muestra en Instagram: enviarle flyers ASTA."], ["cross", "Ofrecer cámaras Hikvision", "Clientes con su perfil compran seguridad; él aún no."]],
+    notas: [["Vendedor 1", "12-nov", "Están remodelando la tienda; buen momento para un exhibidor."], ["Vendedor 1", "02-oct", "El comprador es Luis, prefiere WhatsApp."]] },
+  { id: 2, n: "Inversiones Ofimática Lara", rif: "J-31245678-0", pais: "VE", ciu: "Barquisimeto", ven: "Vendedor 3", act: "Papelería y oficina", desde: "2021", seg: "crece", tend: 58,
+    serie: [1.2, 1.0, 1.4, 1.3, 1.6, 1.5, 1.9, 2.1, 2.4, 2.6, 2.9, 3.4], ticket: 540, freq: 12, ult: 6, pago: 21, plazo: 21, venc: 0, cupo: 3000, uso: 48, contado: 20,
+    marcas: [["ASTA", 44], ["HIKVISION", 20], ["HAVIT", 18], ["GENERAL", 10]], cats: [["Consumibles", 9800], ["Cámaras", 4400], ["Periféricos", 3900]],
+    prods: [["Tóner compatible ASTA 85A", 520, 3900], ["Cámara IP Hikvision 4 MP", 22, 1360], ["Teclado ASTA inalámbrico", 60, 900]],
+    redes: { ig: "ofimaticalara", fb: "", tt: "", web: "" }, igv: { seg: 2100, pub: 2, int: 41, ult: "hace 6 días", si: ["ASTA"], no: ["HIKVISION"] },
+    pop: { ult: "Hace 140 días", sug: "Banderines HIKVISION" },
+    acc: [["pop", "Armar pedido de material POP ASTA", "Pidió ASTA en sus últimas 4 compras y crece 58 %."], ["imp", "Desarrollarlo: visita con catálogo de cámaras", "Empezó a comprar Hikvision este trimestre."]],
+    notas: [["Vendedor 3", "20-nov", "Abrió una segunda tienda en Cabudare."]] },
+  { id: 3, n: "Papelería El Estudiante", rif: "J-29876543-1", pais: "VE", ciu: "Maracay", ven: "Vendedor 2", act: "Papelería", desde: "2017", seg: "estable", tend: 4,
+    serie: [2.2, 1.9, 2.4, 2.3, 2.1, 2.5, 2.2, 2.4, 2.3, 2.5, 2.4, 2.4], ticket: 310, freq: 14, ult: 9, pago: 0, plazo: 0, venc: 0, cupo: 0, uso: 0, contado: 100,
+    marcas: [["ASTA", 52], ["GENIUS", 18], ["HAVIT", 14], ["GENERAL", 16]], cats: [["Consumibles", 8100], ["Periféricos", 4200], ["Papelería", 2900]],
+    prods: [["Tóner compatible ASTA 85A", 310, 2330], ["Mouse Genius DX-110", 140, 700]],
+    redes: { ig: "", fb: "", tt: "", web: "" }, igv: null, pop: { ult: "Hace 210 días", sug: "Bolsas reciclables SUPRICOM" },
+    acc: [["red", "Cargar sus redes sociales", "No tiene redes registradas: pídeselas al Vendedor 2."], ["pop", "Armar pedido de material POP SUPRICOM", "Compra fijo cada dos semanas y lleva 7 meses sin material."]],
+    notas: [] },
+  { id: 4, n: "Comercial Redes y Más", rif: "J-41234987-2", pais: "VE", ciu: "Valencia", ven: "Vendedor 4", act: "Integrador de redes y seguridad", desde: "2020", seg: "impulso", tend: -41,
+    serie: [5.1, 4.8, 5.4, 5.0, 4.6, 4.2, 3.9, 3.5, 3.1, 2.9, 2.6, 2.4], ticket: 890, freq: 21, ult: 34, pago: 38, plazo: 30, venc: 1240, cupo: 6000, uso: 88, contado: 10,
+    marcas: [["HIKVISION", 46], ["TP-LINK", 28], ["FORZA", 14], ["ASTA", 12]], cats: [["Cámaras", 12400], ["Routering", 7600], ["UPS", 3800]],
+    prods: [["Cámara IP Hikvision 4 MP", 96, 5950], ["Router TP-Link Archer C6", 70, 2450], ["UPS Forza 1000 VA", 30, 2680]],
+    redes: { ig: "redesymas.ve", fb: "RedesyMasVE", tt: "redesymas", web: "" }, igv: { seg: 5300, pub: 1, int: 22, ult: "hace 19 días", si: ["HIKVISION"], no: ["TP-LINK", "FORZA"] },
+    pop: { ult: "Hace 95 días", sug: "Banderines HIKVISION" },
+    acc: [["imp", "Necesita impulso: bajó 41 % en 6 meses", "Proponer flyer promocional Hikvision y visita del vendedor."], ["pago", "Paga 8 días después de su plazo", "Tiene $ 1.240 vencidos: coordinar con Cobranzas antes de entregar POP."]],
+    notas: [["Vendedor 4", "18-nov", "Dice que la competencia le da mejor precio en cámaras."]] },
+  { id: 5, n: "Al Giorno Cyber Café", rif: "J-30111222-3", pais: "VE", ciu: "Valencia", ven: "Vendedor 1", act: "Cyber y servicios", desde: "2018", seg: "riesgo", tend: -63,
+    serie: [2.6, 2.4, 2.8, 2.2, 2.0, 1.8, 1.4, 1.1, 0.9, 0.6, 0.4, 0.3], ticket: 260, freq: 18, ult: 52, pago: 12, plazo: 15, venc: 0, cupo: 2000, uso: 10, contado: 60,
+    marcas: [["CANON", 40], ["ASTA", 35], ["HAVIT", 25]], cats: [["Consumibles", 5100], ["Impresora", 3200]],
+    prods: [["Tinta Canon GI-190", 120, 1080], ["Tóner compatible ASTA 85A", 90, 680]],
+    redes: { ig: "algiornocyber", fb: "", tt: "", web: "" }, igv: { seg: 900, pub: 0.2, int: 8, ult: "hace 3 meses", si: [], no: ["CANON", "ASTA"] },
+    pop: { ult: "02-sep-2026", sug: "—" },
+    acc: [["imp", "En riesgo: 52 días sin comprar", "Su ritmo normal es cada 18 días. Llamada del vendedor esta semana."]],
+    notas: [] },
+  { id: 6, n: "Tienda Digital Puerto Cabello", rif: "J-50123987-4", pais: "VE", ciu: "Puerto Cabello", ven: "Vendedor 1", act: "Tienda de tecnología", desde: "2026", seg: "nuevo", tend: 0,
+    serie: [0, 0, 0, 0, 0, 0, 0, 0, 0.8, 1.6, 2.2, 2.9], ticket: 720, freq: 15, ult: 5, pago: 0, plazo: 0, venc: 0, cupo: 0, uso: 0, contado: 100,
+    marcas: [["HAVIT", 48], ["ACER", 30], ["ASTA", 22]], cats: [["Audífono", 3300], ["Monitores", 2300], ["Consumibles", 1900]],
+    prods: [["Audífonos Havit Freego Pro", 140, 2160], ["Monitor Acer 24\" IPS", 12, 1430]],
+    redes: { ig: "tiendadigitalpc", fb: "", tt: "tiendadigitalpc", web: "" }, igv: { seg: 12600, pub: 6, int: 210, ult: "ayer", si: ["HAVIT", "ACER"], no: [] },
+    pop: { ult: "Nunca", sug: "Bolsa reciclable HAVIT" },
+    acc: [["pop", "Armar pedido de material POP HAVIT", "Cliente nuevo que ya publica Havit con buena interacción: darle bolsas y banderines."], ["red", "Proponer contenido conjunto", "12.600 seguidores y 6 publicaciones por semana: buen aliado para colaboraciones."]],
+    notas: [["Vendedor 1", "28-nov", "Quiere ser distribuidor Havit en la costa."]] },
+  { id: 7, n: "Tecno Panamá Express, S.A.", rif: "155612345-2-2026", pais: "PA", ciu: "Ciudad de Panamá", ven: "Vendedora PA 1", act: "Tienda de tecnología", desde: "2022", seg: "crece", tend: 22,
+    serie: [3.1, 2.9, 3.3, 3.5, 3.4, 3.8, 3.9, 4.1, 4.0, 4.4, 4.6, 4.9], ticket: 980, freq: 10, ult: 4, pago: 28, plazo: 30, venc: 0, cupo: 10000, uso: 41, contado: 15,
+    marcas: [["ACER", 38], ["TP-LINK", 26], ["HAVIT", 20], ["FORZA", 16]], cats: [["Laptop", 16400], ["Routering", 7100], ["Audífono", 4900]],
+    prods: [["Laptop Acer Aspire 5", 22, 15200], ["Router TP-Link Archer C6", 120, 4200]],
+    redes: { ig: "tecnopanamaexpress", fb: "TecnoPanamaExpress", tt: "", web: "tecnopanama.com" }, igv: { seg: 15400, pub: 5, int: 130, ult: "hace 1 día", si: ["ACER", "TP-LINK"], no: ["HAVIT"] },
+    pop: { ult: "Nunca", sug: "—" },
+    acc: [["cross", "Ofrecer UPS Forza con cada laptop", "Compra laptops pero casi no compra respaldo de energía."]],
+    notas: [] },
+  { id: 8, n: "Suministros del Istmo", rif: "8-765-4321", pais: "PA", ciu: "Colón", ven: "Vendedora PA 2", act: "Papelería y oficina", desde: "2023", seg: "impulso", tend: -24,
+    serie: [1.8, 1.7, 1.9, 1.8, 1.6, 1.5, 1.4, 1.4, 1.3, 1.2, 1.2, 1.1], ticket: 410, freq: 16, ult: 22, pago: 35, plazo: 30, venc: 380, cupo: 2500, uso: 70, contado: 25,
+    marcas: [["ASTA", 50], ["HAVIT", 30], ["GENERAL", 20]], cats: [["Consumibles", 6200], ["Periféricos", 2100]],
+    prods: [["Tóner compatible ASTA 85A", 260, 2080]],
+    redes: { ig: "", fb: "SuministrosIstmo", tt: "", web: "" }, igv: null, pop: { ult: "Nunca", sug: "—" },
+    acc: [["imp", "Necesita impulso: bajó 24 %", "Promoción de tóner ASTA para recuperar volumen."]],
+    notas: [] },
+];
+let cPais = "VE", cSeg = "", cSel = null;
+const ACCI = {
+  pop: ["green", '<path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/>', "Armar pedido de POP", "Abre Material POP › Salidas con el cliente y el material ya cargados"],
+  red: ["blue", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>', "Ver redes", "Lleva a la sección de redes del cliente"],
+  cross: ["blue", '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>', "Crear actividad", "Crea una actividad en tu espacio Contenido con este cliente"],
+  imp: ["amber", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', "Crear plan de impulso", "Crea una actividad para el vendedor y una solicitud de flyer promocional"],
+  pago: ["red", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "Avisar a Cobranzas", "Envía un aviso a Cobranzas con el saldo vencido"],
+};
+const cIni = (n) => n.replace(/[^A-Za-zÁÉÍÓÚÑ ]/g, "").split(" ").filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const f90 = (c) => c.serie.slice(-3).reduce((a, b) => a + b, 0) * 1000;
+const f12 = (c) => c.serie.reduce((a, b) => a + b, 0) * 1000;
+const kmil = (n) => n >= 1000 ? "$ " + (n / 1000).toFixed(1).replace(".", ",") + " mil" : "$ " + fmt(Math.round(n));
+function miniSpark(vals, col) {
+  const W = 70, H = 22, mx = Math.max(...vals, 0.1), mn = Math.min(...vals);
+  const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * W).toFixed(1)},${(H - 2 - ((v - mn) / (mx - mn || 1)) * (H - 4)).toFixed(1)}`).join(" ");
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2"/></svg>`;
+}
+function rds(r) { return `<span class="rds">${[["ig", "IG"], ["fb", "FB"], ["tt", "TT"], ["web", "W"]].map(([k2, l]) => `<i class="${r[k2] ? "on" : "off"}" title="${r[k2] || "Sin cargar"}">${l}</i>`).join("")}</span>`; }
+function cLista() {
+  const cs = CLIS.filter((c) => c.pais === cPais), vis2 = cs.filter((c) => !cSeg || c.seg === cSeg);
+  const st = [["Clientes activos", cs.length], ["Facturación 90 días", kmil(cs.reduce((a, c) => a + f90(c), 0))], ["Creciendo", cs.filter((c) => c.seg === "crece").length], ["Necesitan impulso o en riesgo", cs.filter((c) => c.seg === "impulso" || c.seg === "riesgo").length], ["Sin redes cargadas", cs.filter((c) => !Object.values(c.redes).some(Boolean)).length]];
+  const atk = cs.flatMap((c) => c.acc.filter((a) => a[0] === "pop" || a[0] === "imp").slice(0, 1).map((a) => ({ c, a }))).slice(0, 4);
+  return `<div class="chero"><div class="fhero-top"><div><h1>Clientes</h1><p>Quién compra, qué compra, cómo paga y cómo está en redes. Sale de Odoo y de lo que cargan los vendedores y Marketing.</p></div>
+      <div><div class="seglbl">País</div><div class="seg" id="c-pais">${[["VE", "Venezuela · Valencia", "ve"], ["PA", "Panamá", "pa"]].map(([kk, n, c]) => `<button class="${kk === cPais ? "on" : ""}" data-cp="${kk}"><i class="flag ${c}"></i>${n}</button>`).join("")}</div></div></div>
+    <div class="cstats">${st.map(([n, v]) => `<div class="fstat"><span>${n}</span><b class="num">${v}</b></div>`).join("")}</div></div>
+    <div class="panel"><div class="panel-h"><h2>A quién atacar esta semana</h2><small>las acciones con más impacto</small></div>
+      <div class="attack">${atk.map(({ c, a }) => `<div class="atk" data-cli="${c.id}"><span class="segchip ${SEG[c.seg][0]}" style="justify-self:start">${SEG[c.seg][1]}</span><b>${a[1]}</b><small>${c.n} · ${c.ciu}</small></div>`).join("")}</div></div>
+    <div class="panel"><div class="panel-h"><div class="chips">${[["", "Todos"], ...Object.entries(SEG).map(([kk, v]) => [kk, v[1]])].map(([kk, n]) => `<button class="chip ${cSeg === kk ? "on" : ""}" data-cs="${kk}">${n} <i>${kk ? cs.filter((c) => c.seg === kk).length : cs.length}</i></button>`).join("")}</div>
+      <div class="filters"><select class="sel" id="c-ven" aria-label="Vendedor"><option>Todos los vendedores</option></select><input class="inp" id="c-q" placeholder="Buscar cliente, RIF o ciudad" aria-label="Buscar cliente"></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Cliente</th><th>Ciudad</th><th>Vendedor</th><th class="r">Facturación 90 d</th><th>Tendencia</th><th>Segmento</th><th class="r">Paga en</th><th>Marca principal</th><th>Redes</th><th class="r">Acciones</th></tr></thead>
+      <tbody>${vis2.map((c) => `<tr class="crow" data-cli="${c.id}"><td><div class="cname"><span class="cav">${cIni(c.n)}</span><div><b>${c.n}</b><small>${c.act}</small></div></div></td><td>${c.ciu}</td><td>${c.ven}</td>
+        <td class="r"><b>${kmil(f90(c))}</b></td><td><span style="display:inline-flex;gap:6px;align-items:center">${miniSpark(c.serie, c.tend >= 0 ? "#047857" : "#dc2626")}<b class="num ${c.tend >= 0 ? "up" : "down"}" style="font-size:12px">${c.seg === "nuevo" ? "nuevo" : (c.tend > 0 ? "+" : "") + c.tend + " %"}</b></span></td>
+        <td><span class="segchip ${SEG[c.seg][0]}">${SEG[c.seg][1]}</span></td><td class="r">${c.pago ? c.pago + " días" : "Contado"}</td><td>${c.marcas[0][0]}</td><td>${rds(c.redes)}</td><td class="r"><span class="pill blue">${c.acc.length}</span></td></tr>`).join("") || '<tr><td colspan="10" style="text-align:center;color:#475569;padding:24px">Ningún cliente en este segmento.</td></tr>'}</tbody></table></div>
+      <div class="src">Segmento: creciendo = +15 % o más frente a su promedio de 12 meses; necesita impulso = baja entre 15 % y 40 %; en riesgo = baja más de 40 % o lleva más del doble de su ritmo sin comprar; nuevo = primera compra hace menos de 6 meses.</div></div>`;
+}
+function cFicha(c) {
+  const mx = Math.max(...c.serie), W = 640, H = 200, L = 44, B = 24, T = 14, top = Math.ceil(mx), paso = Math.max(1, Math.round(top / 4));
+  const y = (v) => T + (H - T - B) * (1 - v / top), bw = (W - L - 8) / 12;
+  let g = "";
+  for (let t = 0; t <= top; t += paso) g += `<line x1="${L}" x2="${W - 8}" y1="${y(t)}" y2="${y(t)}" stroke="#e2e8f0"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10.5" fill="#94a3b8">${t} mil</text>`;
+  c.serie.forEach((v, i) => { const x = L + i * bw + bw * .18, w = bw * .64; g += `<rect x="${x}" y="${y(v)}" width="${w}" height="${y(0) - y(v)}" rx="3" fill="${i === 11 ? "#0f172a" : "#2563eb"}"/><text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#475569">${MESES[i]}</text>`; });
+  const mxc = c.cats[0][1];
+  const pagoTxt = c.pago ? `${c.pago} días` : "Contado";
+  const pagoCol = c.plazo && c.pago > c.plazo ? "c-red" : "c-green";
+  let score = "";
+  if (c.igv) { const sc = Math.min(100, Math.round(c.igv.pub * 8 + Math.log10(c.igv.seg) * 12 + Math.min(c.igv.int / 3, 30))); const r = 26, C = 2 * Math.PI * r;
+    score = `<div class="score"><div class="ring" title="Presencia digital sobre 100"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(sc / 100) * C} ${C}"/></svg><b class="num">${sc}</b></div>
+      <div><b style="font-size:13px">Presencia digital en Instagram</b><div class="src">${fmt(c.igv.seg)} seguidores · ${dec(c.igv.pub)} publicaciones por semana · ${c.igv.int} interacciones promedio · última publicación ${c.igv.ult}</div></div></div>
+      <div class="src">${c.igv.si.length ? `Publica marcas que le vendemos: <b>${c.igv.si.join(", ")}</b>. ` : "No publica marcas que le vendemos. "}${c.igv.no.length ? `Compra pero no publica: <b>${c.igv.no.join(", ")}</b>.` : ""}</div>`; }
+  else score = `<div class="chg warn">Sin Instagram cargado o la cuenta no es de empresa: no se puede evaluar.</div>`;
+  return `<button class="back" data-back>← Todos los clientes</button>
+    <div class="fhead"><div class="who2"><span class="big-av">${cIni(c.n)}</span><div><h1>${c.n}</h1><p>${c.rif} · ${c.act} · ${c.ciu} · cliente desde ${c.desde} · ${c.ven}</p></div></div>
+      <span class="segchip ${SEG[c.seg][0]}" style="font-size:13px;padding:5px 12px">${SEG[c.seg][1]}${c.seg !== "nuevo" ? ` · ${c.tend > 0 ? "+" : ""}${c.tend} %` : ""}</span></div>
+    <div class="ckpis">
+      <div class="kpi"><span>Facturación 12 meses</span><b class="num">${kmil(f12(c))}</b></div>
+      <div class="kpi"><span>Ticket promedio</span><b class="num">${usd(c.ticket)}</b></div>
+      <div class="kpi"><span>Compra cada</span><b class="num">${c.freq} días</b></div>
+      <div class="kpi ${c.ult > c.freq * 2 ? "c-red" : ""}"><span>Última compra</span><b class="num">hace ${c.ult} días</b></div>
+      <div class="kpi ${pagoCol}"><span>Paga en</span><b class="num">${pagoTxt}</b><em>${c.plazo ? `plazo ${c.plazo} días` : "sin crédito"}</em></div>
+      <div class="kpi ${c.venc ? "c-red" : ""}"><span>Saldo vencido</span><b class="num">${c.venc ? usd(c.venc) : "$ 0"}</b><em>${c.cupo ? `cupo ${usd(c.cupo)} · usa ${c.uso} %` : "contado"}</em></div>
+    </div>
+    <div class="grid2">
+      <div class="panel chart"><div class="panel-h"><h2>Facturación por mes</h2><small>USD sin IVA, notas de crédito restadas</small></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Facturación mensual de los últimos 12 meses">${g}</svg></div>
+      <div class="panel"><div class="panel-h"><h2>Qué marcas compra</h2><small>% de su facturación en 12 meses</small></div>
+        <div class="hbars">${c.marcas.map(([n, v]) => `<div class="hb"><span>${n}</span><div class="track"><i style="width:${(v / c.marcas[0][1]) * 100}%"></i></div><b>${v} %</b></div>`).join("")}</div>
+        <div class="panel-h" style="margin-top:6px"><h2>Categorías</h2></div>
+        <div class="hbars">${c.cats.map(([n, v]) => `<div class="hb"><span>${n}</span><div class="track"><i class="me" style="width:${(v / mxc) * 100}%"></i></div><b>${kmil(v)}</b></div>`).join("")}</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="panel-h"><h2>Acciones sugeridas</h2><span class="pill blue">${c.acc.length}</span></div>
+        <div class="acts2">${c.acc.map(([t, ti, d]) => `<div class="act2"><span class="ic ${ACCI[t][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ACCI[t][1]}</svg></span><div><b>${ti}</b><p>${d}</p><button class="btn sm ${t === "pop" ? "primary" : ""}" data-t="${ACCI[t][3]}">${ACCI[t][2]}</button></div></div>`).join("")}</div></div>
+      <div class="panel"><div class="panel-h"><h2>Redes sociales</h2><small>las cargan el vendedor o Marketing; se guardan</small></div>
+        <form class="redes" id="c-redes">${[["ig", "IG", "#0f172a", "Instagram (@usuario)"], ["fb", "FB", "#1d4ed8", "Facebook (página)"], ["tt", "TT", "#334155", "TikTok (@usuario)"], ["web", "W", "#0ea5e9", "Página web"]].map(([kk, l, col, ph]) => `<label class="red"><span class="lg" style="background:${col}">${l}</span><input id="cr-${kk}" value="${c.redes[kk]}" placeholder="${ph}" aria-label="${ph}"></label>`).join("")}
+          <div class="filters" style="justify-content:flex-end"><button class="btn sm primary" type="submit">Guardar redes</button></div></form>
+        ${score}
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="panel-h"><h2>Productos que más compra</h2><small>12 meses</small></div>
+        <div class="tbl-wrap"><table style="min-width:420px"><thead><tr><th>Producto</th><th class="r">Unidades</th><th class="r">Monto</th></tr></thead><tbody>${c.prods.map(([n, u, m]) => `<tr><td><b>${n}</b></td><td class="r">${fmt(u)}</td><td class="r">${usd(m)}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="panel"><div class="panel-h"><h2>Cómo compra</h2></div>
+        <div class="hbars"><div class="hb"><span>Contado</span><div class="track"><i style="width:${c.contado}%"></i></div><b>${c.contado} %</b></div><div class="hb"><span>Crédito</span><div class="track"><i class="me" style="width:${100 - c.contado}%"></i></div><b>${100 - c.contado} %</b></div></div>
+        <div class="facts"><div><small>Material POP recibido</small><b>${c.pop.ult}</b></div><div><small>POP sugerido</small><b>${c.pop.sug}</b></div></div>
+        <div class="panel-h" style="margin-top:4px"><h2>Notas del equipo</h2><button class="btn sm" data-t="Abre un campo para escribir una nota sobre el cliente">Agregar nota</button></div>
+        <div class="notes">${c.notas.map(([q, w, t]) => `<div><b>${q}</b> · ${w}<br>${t}</div>`).join("") || '<div class="src" style="background:none;padding:0">Todavía no hay notas.</div>'}</div></div>
+    </div>`;
+}
+function renderC() {
+  const c = cSel ? CLIS.find((x) => x.id === cSel) : null;
+  $("#c-body").innerHTML = c ? cFicha(c) : cLista();
+}
+$("#v-clientes").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-cp]"); if (p) { cPais = p.dataset.cp; cSeg = ""; renderC(); return; }
+  const s = e.target.closest("[data-cs]"); if (s) { cSeg = s.dataset.cs; renderC(); return; }
+  if (e.target.closest("[data-back]")) { cSel = null; renderC(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("button")) return;
+  const r = e.target.closest("[data-cli]"); if (r) { cSel = +r.dataset.cli; renderC(); window.scrollTo(0, 0); }
+});
+$("#v-clientes").addEventListener("submit", (e) => { e.preventDefault(); const c = CLIS.find((x) => x.id === cSel); ["ig", "fb", "tt", "web"].forEach((kk) => { c.redes[kk] = $("#cr-" + kk).value.trim(); }); toast("Redes guardadas. La evaluación de Instagram se actualiza esta noche."); });
+renderC();
+
+
+const MENUS = {
+  diseno: { n: "Diseño", u: ["GS", "Gabriel S.", "DISEÑO"], items: [["x-rot", "Dashboard de Productos"], ["x-act", "Actividades"], ["x-prod", "Productos"], ["x-cat", "Catálogo"], ["x-pack", "Packing List"], ["x-dis", "Catálogo de Diseños"], ["x-ia", "Editor con IA"], ["x-plan", "Plan de Contenido"], ["x-frec", "Frecuencia CPM"], ["flyers", "Banco de Flyers"], ["x-mapa", "Mapa de clientes"]] },
+  vendedor: { n: "Vendedor", u: ["MP", "María Pérez", "VENDEDOR · VALENCIA"], items: [["x-dash", "Dashboard"], ["x-ret", "Método de retiro"], ["x-rma", "RMA"], ["x-cli", "Clientes"], ["x-leads", "Leads"], ["x-cie", "Cierres"], ["x-cat", "Catálogo"], ["x-act", "Actividades"], ["x-top", "Top clientes"], ["x-sem", "Semáforo de clientes"], ["x-cupo", "Cupo de crédito"], ["x-spiff", "Spiff"], ["x-vis", "Planificación de visitas"], ["flyers", "Banco de Flyers"], ["x-pop", "Material POP"], ["x-stop", "Stoplight"]] },
+};
+let gRole = "marketing";
+const DOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>';
+const FLYI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+function menuActual() { return gRole === "marketing" ? SECCIONES : MENUS[gRole].items.map(([v, n]) => ({ v, n })); }
+function renderRole() {
+  $("#g-role").innerHTML = [["marketing", "Marketing y Contenido"], ["diseno", "Diseño"], ["vendedor", "Vendedor"]].map(([kk, n]) => `<button class="${kk === gRole ? "on" : ""}" data-gr="${kk}">${n}</button>`).join("");
+  const mk = gRole === "marketing";
+  $("#nav-mk").hidden = !mk; $("#nav-other").hidden = mk;
+  if (!mk) $("#nav-other").innerHTML = MENUS[gRole].items.map(([v, n]) => v === "flyers" ? `<a class="nav" data-v="flyers" href="#flyers">${FLYI}${n}</a>` : `<a class="nav" data-noop href="#">${DOT}${n}</a>`).join("");
+  const u = mk ? ["JO", "Jose Poggioli", "MARKETING Y CONTENIDO"] : MENUS[gRole].u;
+  $("#u-av").textContent = u[0]; $("#u-n").textContent = u[1]; $("#u-r").textContent = u[2];
+  $("#t-role").textContent = mk ? "Marketing y Contenido" : MENUS[gRole].n; $("#t-was").hidden = !mk;
+  $("#mnav").innerHTML = menuActual().map((s) => `<a data-v="${s.v}" href="#${s.v}">${s.n}</a>`).join("");
+  fRole = gRole; if (fRole === "vendedor") fPais = "VE"; renderF();
+}
+$("#g-role").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gr]"); if (!b) return;
+  gRole = b.dataset.gr; renderRole();
+  if (gRole !== "marketing" && location.hash !== "#flyers") location.hash = "flyers"; else show();
+});
+
+
 function show() {
-  closeDrawer();
-  const v = (location.hash || "#actividades").slice(1);
-  const ok = SECCIONES.some((s) => s.v === v) ? v : "actividades";
+  closeDrawer(); closeF();
+  const menu = menuActual(), def = gRole === "marketing" ? "actividades" : "flyers";
+  const v = (location.hash || "#" + def).slice(1);
+  const ok = menu.some((s) => s.v === v) ? v : def;
   document.querySelectorAll(".view").forEach((s) => { s.hidden = true; });
-  if (SIN_CAMBIOS[ok]) { $("#same-t").textContent = SIN_CAMBIOS[ok][0]; $("#same-p").textContent = SIN_CAMBIOS[ok][1]; $("#v-same").hidden = false; }
+  if (ok.startsWith("x-")) {
+    $("#same-t").textContent = menu.find((s) => s.v === ok).n;
+    $("#same-p").textContent = `Esta sección del rol ${MENUS[gRole].n} queda igual que hoy. El cambio para este rol está en Banco de Flyers.`;
+    $("#v-same").hidden = false;
+  } else if (SIN_CAMBIOS[ok]) { $("#same-t").textContent = SIN_CAMBIOS[ok][0]; $("#same-p").textContent = SIN_CAMBIOS[ok][1]; $("#v-same").hidden = false; }
   else $("#v-" + ok).hidden = false;
   document.querySelectorAll("[data-v]").forEach((a) => a.classList.toggle("on", a.dataset.v === ok));
   window.scrollTo(0, 0);
 }
+renderRole();
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-noop]")) { e.preventDefault(); return; }
+  if (e.target.closest("#hb")) { document.body.classList.toggle("nav-open"); return; }
+  if (e.target.closest("#navscrim") || e.target.closest(".side a[data-v]")) document.body.classList.remove("nav-open");
+});
 window.addEventListener("hashchange", show);
 show();
 </script>
